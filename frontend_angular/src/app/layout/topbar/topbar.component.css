@@ -1,0 +1,166 @@
+.topbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 11px;
+}
+
+.breadcrumb span:first-child {
+  color: var(--muted);
+  letter-spacing: 1.2px;
+  font-size: 9px;
+}
+
+.breadcrumb-divider {
+  color: var(--border-strong);
+}
+
+.breadcrumb strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 230px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+.search-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.search-box kbd {
+  white-space: nowrap;
+  font-size: 9px;
+  padding: 3px 5px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.theme-button,
+.notification-button,
+.menu-button {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 19px;
+  cursor: pointer;
+  position: relative;
+}
+
+.theme-button {
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.notification-button {
+  font-size: 21px;
+}
+
+.notification-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: var(--clay);
+  top: 2px;
+  right: 1px;
+  border-radius: 50%;
+}
+
+.topbar-date {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 17px;
+  border-left: 1px solid var(--border);
+}
+
+.topbar-date span {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}
+
+.topbar-date strong {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: 1px;
+}
+
+.menu-button {
+  display: none;
+}
+
+@media(max-width: 900px) {
+  .topbar {
+    padding: 0 24px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .topbar-date {
+    display: none;
+  }
+}
+
+@media(max-width: 600px) {
+  .topbar {
+    min-height: 66px;
+    padding: 0 17px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    gap: 12px;
+  }
+
+  .search-box {
+    width: 145px;
+  }
+
+  .search-box kbd,
+  .notification-button {
+    display: none;
+  }
+
+  .breadcrumb span:first-child,
+  .breadcrumb-divider {
+    display: none;
+  }
+}

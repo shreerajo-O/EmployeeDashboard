@@ -1,0 +1,231 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* ===================================
+   TERRAIN — ORGANIC FUTURISM
+   GLOBAL DESIGN SYSTEM
+=================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+/* LIGHT THEME */
+
+:root {
+  --bg: #F2F0E8;
+  --surface: #F8F7F2;
+  --surface-alt: #EAE8DE;
+
+  --text: #292C27;
+  --muted: #85877B;
+
+  --border: #DFDDD1;
+  --border-strong: #C8C5B7;
+
+  --forest: #20372E;
+  --sage: #87927A;
+  --clay: #B76F50;
+  --cream: #F2F0E8;
+
+  --shadow: 0 8px 30px rgba(40, 45, 35, 0.04);
+}
+
+/* DARK THEME */
+
+body.dark-theme {
+  --bg: #191E1A;
+  --surface: #222923;
+  --surface-alt: #2C342D;
+
+  --text: #E9E9DD;
+  --muted: #A1A597;
+
+  --border: #394239;
+  --border-strong: #53604F;
+
+  --forest: #20372E;
+  --sage: #899A7E;
+  --clay: #CE8968;
+  --cream: #E9E9DD;
+
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* RESET */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* TYPOGRAPHY */
+
+.editorial-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -1.2px;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* COMMON UTILITIES */
+
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.text-clay {
+  color: var(--clay);
+}
+
+.text-sage {
+  color: var(--sage);
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+/* SELECTION */
+
+::selection {
+  background: #87927A;
+  color: #fff;
+}
+
+.page-heading {
+  margin-bottom: 38px;
+}
+
+.page-heading .eyebrow {
+  margin-bottom: 15px;
+}
+
+.page-heading h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+.page-description {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.welcome-panel {
+  min-height: 245px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+}
+
+.welcome-panel h2 {
+  font-size: 29px;
+  margin: 22px 0 10px;
+}
+
+.welcome-panel p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.welcome-symbol {
+  width: 105px;
+  height: 105px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 52px;
+  color: var(--sage);
+  transform: rotate(-20deg);
+}
+
+.empty-state {
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.empty-symbol {
+  font-size: 35px;
+  color: var(--sage);
+}
+
+.empty-state h2 {
+  font-size: 24px;
+  margin: 20px 0 5px;
+}
+
+.empty-state p {
+  font-size: 12px;
+}
+
+lucide-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+lucide-icon svg {
+  width: 100%;
+  height: 100%;
+}

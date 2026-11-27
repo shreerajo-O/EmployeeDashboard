@@ -1,0 +1,228 @@
+
+<div class="dashboard-page">
+
+  <!-- Heading -->
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">ORGANISATION / OVERVIEW</p>
+      <h1>Organisation overview</h1>
+      <p>Monitor your workforce and employee structure.</p>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-state">
+    Loading workforce information...
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+    <button type="button" (click)="loadDashboard()">Retry</button>
+  </div>
+
+  <ng-container *ngIf="!loading && !errorMessage">
+
+    <!-- Statistics -->
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span>TOTAL EMPLOYEES</span>
+          <lucide-icon name="users" [size]="19"></lucide-icon>
+        </div>
+
+        <h2>{{ totalEmployees }}</h2>
+        <p>Registered workforce</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span>DEPARTMENTS</span>
+          <lucide-icon name="building-2" [size]="19"></lucide-icon>
+        </div>
+
+        <h2>{{ totalDepartments }}</h2>
+        <p>Distinct departments</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span>AVERAGE AGE</span>
+          <lucide-icon name="calendar-days" [size]="19"></lucide-icon>
+        </div>
+
+        <h2>{{ averageAge }} <small>years</small></h2>
+        <p>Across all employees</p>
+      </div>
+
+    </section>
+
+    <!-- Charts -->
+    <section class="analytics-section">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WORKFORCE ANALYTICS</p>
+          <h2>Employee distribution</h2>
+        </div>
+
+        <div class="chart-filters">
+          <button
+            type="button"
+            [class.selected]="chartMode === 'department'"
+            (click)="setChartMode('department')">
+            Department
+          </button>
+
+          <button
+            type="button"
+            [class.selected]="chartMode === 'age'"
+            (click)="setChartMode('age')">
+            Age group
+          </button>
+        </div>
+      </div>
+
+      <div class="chart-card">
+
+        <div class="chart-description">
+          <div>
+            <h3>
+              {{ chartMode === 'department'
+                ? 'Employees by department'
+                : 'Employees by age group' }}
+            </h3>
+
+            <p>Distribution of the current workforce</p>
+          </div>
+
+          <div class="chart-total">
+            <strong>{{ totalEmployees }}</strong>
+            <span>TOTAL</span>
+          </div>
+        </div>
+
+        <div *ngIf="employees.length === 0" class="empty-chart">
+          No employee records available yet.
+        </div>
+
+        <div class="chart-scroll" *ngIf="employees.length > 0">
+
+          <svg
+            viewBox="0 0 760 245"
+            preserveAspectRatio="xMinYMin meet"
+            role="img"
+            aria-label="Employee distribution bar chart">
+
+            <!-- Baseline -->
+            <line
+              x1="40"
+              y1="185"
+              x2="735"
+              y2="185"
+              stroke="var(--border-strong)"
+              stroke-width="1">
+            </line>
+
+            <!-- Grid lines -->
+            <line x1="40" y1="35" x2="735" y2="35"
+              stroke="var(--border)" stroke-dasharray="3 5"/>
+            <line x1="40" y1="110" x2="735" y2="110"
+              stroke="var(--border)" stroke-dasharray="3 5"/>
+
+            <g *ngFor="let bar of chartBars; let i = index">
+
+              <rect
+                [attr.x]="bar.x"
+                [attr.y]="bar.y"
+                [attr.width]="bar.width"
+                [attr.height]="bar.height"
+                rx="4"
+                fill="#87927A">
+              </rect>
+
+              <text
+                [attr.x]="bar.x + bar.width / 2"
+                [attr.y]="bar.y - 9"
+                text-anchor="middle"
+                fill="var(--text)"
+                font-size="12">
+                {{ bar.count }}
+              </text>
+
+              <text
+                [attr.x]="bar.x + bar.width / 2"
+                y="207"
+                text-anchor="middle"
+                fill="var(--muted)"
+                font-size="10">
+                {{ bar.label.length > 10
+                  ? (bar.label | slice:0:9) + '…'
+                  : bar.label }}
+              </text>
+
+            </g>
+
+          </svg>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Recent Employees -->
+    <section class="recent-section">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PEOPLE DIRECTORY</p>
+          <h2>Recent employees</h2>
+        </div>
+
+        <a routerLink="/employees" class="view-all">
+          View all
+          <lucide-icon name="arrow-right" [size]="15"></lucide-icon>
+        </a>
+      </div>
+
+      <div class="recent-table">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>EMPLOYEE</th>
+              <th>DEPARTMENT</th>
+              <th>AGE</th>
+              <th>SALARY</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let employee of recentEmployees">
+              <td class="employee-name">{{ employee.name }}</td>
+              <td>{{ employee.dept }}</td>
+              <td>{{ employee.age }}</td>
+              <td>{{ employee.salary | currency:'INR':'symbol':'1.0-0' }}</td>
+            </tr>
+
+            <tr *ngIf="recentEmployees.length === 0">
+              <td colspan="4" class="empty-table">
+                No employees have been added yet.
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+  </ng-container>
+
+</div>

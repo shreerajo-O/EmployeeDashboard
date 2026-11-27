@@ -1,0 +1,121 @@
+
+<div class="departments-page">
+
+  <!-- Page heading -->
+  <div class="page-heading">
+    <p class="eyebrow">YOUR ORGANISATION / STRUCTURE</p>
+
+    <h1 class="editorial-heading">The structure.</h1>
+
+    <p class="page-description">
+      Understand how your organisation is organised.
+    </p>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="loading">
+    Loading department information...
+  </div>
+
+  <!-- Error -->
+  <div class="error-state" *ngIf="!loading && errorMessage">
+    <p>{{ errorMessage }}</p>
+    <button class="retry-button" (click)="loadDepartments()">
+      Try again
+    </button>
+  </div>
+
+  <!-- Department dashboard -->
+  <div *ngIf="!loading && !errorMessage">
+
+    <!-- Statistics -->
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <p class="stat-label">TOTAL DEPARTMENTS</p>
+        <h2>{{ totalDepartments }}</h2>
+        <p class="stat-description">Unique departments</p>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-label">TOTAL EMPLOYEES</p>
+        <h2>{{ totalEmployees }}</h2>
+        <p class="stat-description">Across the organisation</p>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-label">LARGEST DEPARTMENT</p>
+        <h2 class="stat-name">
+          {{ largestDepartment?.name || '—' }}
+        </h2>
+        <p class="stat-description">
+          {{ largestDepartment?.employeeCount || 0 }} employees
+        </p>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-label">AVERAGE TEAM SIZE</p>
+        <h2>{{ averageTeamSize }}</h2>
+        <p class="stat-description">Employees per department</p>
+      </div>
+
+    </div>
+
+    <!-- Department distribution -->
+    <section class="distribution-section">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WORKFORCE BREAKDOWN</p>
+          <h2 class="editorial-heading">Department distribution.</h2>
+        </div>
+
+        <span class="department-count">
+          {{ totalDepartments }} departments
+        </span>
+      </div>
+
+      <div class="distribution-card" *ngIf="departments.length > 0">
+
+        <div class="department-row"
+             *ngFor="let department of departments">
+
+          <div class="department-info">
+            <div>
+              <h3>{{ department.name }}</h3>
+              <p>
+                {{ department.employeeCount }}
+                {{ department.employeeCount === 1 ? 'employee' : 'employees' }}
+              </p>
+            </div>
+
+            <span class="percentage">
+              {{ getPercentage(department.employeeCount) | number:'1.0-1' }}%
+            </span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill"
+                 [style.width.%]="getPercentage(department.employeeCount)">
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state surface" *ngIf="departments.length === 0">
+        <span class="empty-symbol">⌘</span>
+        <h2 class="editorial-heading">A connected organisation.</h2>
+        <p class="muted">
+          No departments found. Add employees with department details
+          to see your organisation's structure.
+        </p>
+      </div>
+
+    </section>
+
+  </div>
+
+</div>

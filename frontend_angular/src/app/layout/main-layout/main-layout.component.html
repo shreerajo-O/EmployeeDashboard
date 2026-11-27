@@ -1,0 +1,52 @@
+
+<div class="app-shell">
+
+  <app-sidebar
+    [isOpen]="sidebarOpen"
+    (navigate)="closeSidebar()">
+  </app-sidebar>
+
+  <div
+    class="sidebar-overlay"
+    *ngIf="sidebarOpen"
+    (click)="closeSidebar()">
+  </div>
+
+  <main class="main-content">
+
+    <app-topbar
+      [isDarkMode]="isDarkMode"
+      (themeToggle)="toggleTheme()"
+      (menuToggle)="toggleSidebar()">
+    </app-topbar>
+
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+
+    <footer class="app-footer">
+      <span>TERRAIN / PEOPLE MANAGEMENT</span>
+      <span>BUILT WITH INTENTION</span>
+    </footer>
+
+  </main>
+
+  <!-- Global Add Employee Button -->
+  <button
+    type="button"
+    class="add-employee-fab"
+    (click)="openAddEmployeeModal()"
+    aria-label="Add employee"
+    title="Add employee">
+
+    <lucide-icon name="plus" [size]="25"></lucide-icon>
+
+  </button>
+
+  <!-- Global Add Employee Modal -->
+  <app-add-employee-modal
+    *ngIf="showAddEmployeeModal"
+    (close)="closeAddEmployeeModal()">
+  </app-add-employee-modal>
+
+</div>

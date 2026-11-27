@@ -1,0 +1,88 @@
+
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">PEOPLE / DIRECTORY</p>
+    <h1>Employees</h1>
+    <p>View and manage your organisation's employees.</p>
+  </div>
+</div>
+
+<div class="directory-toolbar">
+
+  <div class="directory-search">
+    <lucide-icon name="search" [size]="17"></lucide-icon>
+
+    <input
+      type="text"
+      placeholder="Search by name or department..."
+      [(ngModel)]="searchQuery">
+  </div>
+
+  <span class="employee-count">
+    {{ filteredEmployees.length }} employees
+  </span>
+
+</div>
+
+<div *ngIf="loading" class="loading-state">
+  Loading employees...
+</div>
+
+<div *ngIf="errorMessage" class="error-message">
+  {{ errorMessage }}
+
+  <button type="button" (click)="loadEmployees()">
+    Retry
+  </button>
+</div>
+
+<div class="directory-table" *ngIf="!loading && !errorMessage">
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>EMPLOYEE NAME</th>
+        <th>DEPARTMENT</th>
+        <th>AGE</th>
+        <th>SALARY</th>
+        <th>ACTION</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let employee of filteredEmployees">
+
+        <td>{{ employee.id }}</td>
+        <td class="employee-name">{{ employee.name }}</td>
+        <td>{{ employee.dept }}</td>
+        <td>{{ employee.age }}</td>
+        <td>{{ employee.salary | currency:'INR':'symbol':'1.0-0' }}</td>
+
+        <td>
+          <button
+            type="button"
+            class="delete-button"
+            (click)="deleteEmployee(employee)"
+            aria-label="Delete employee">
+
+            <lucide-icon name="trash-2" [size]="16"></lucide-icon>
+
+          </button>
+        </td>
+
+      </tr>
+
+      <tr *ngIf="filteredEmployees.length === 0">
+        <td colspan="6" class="empty-table">
+          No matching employees found.
+        </td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

@@ -1,0 +1,121 @@
+
+<div class="modal-backdrop" (click)="closeModal()">
+
+  <div
+    class="modal-panel"
+    (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title">
+
+    <div class="modal-header">
+
+      <div>
+        <p class="eyebrow">PEOPLE / NEW RECORD</p>
+        <h2 id="modal-title">Add employee</h2>
+        <p>Enter the employee's information below.</p>
+      </div>
+
+      <button
+        type="button"
+        class="close-button"
+        (click)="closeModal()"
+        aria-label="Close modal">
+
+        <lucide-icon name="x" [size]="20"></lucide-icon>
+
+      </button>
+
+    </div>
+
+    <form #employeeForm="ngForm" (ngSubmit)="addEmployee()">
+
+      <div class="form-field">
+
+        <label>Full name *</label>
+
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="employee.name"
+          placeholder="Enter employee name"
+          required
+          maxlength="100">
+
+      </div>
+
+      <div class="form-field">
+
+        <label>Department *</label>
+
+        <input
+          type="text"
+          name="dept"
+          [(ngModel)]="employee.dept"
+          placeholder="e.g. Engineering"
+          required
+          maxlength="80">
+
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-field">
+
+          <label>Age *</label>
+
+          <input
+            type="number"
+            name="age"
+            [(ngModel)]="employee.age"
+            min="18"
+            max="100"
+            required>
+
+        </div>
+
+        <div class="form-field">
+
+          <label>Annual salary (₹) *</label>
+
+          <input
+            type="number"
+            name="salary"
+            [(ngModel)]="employee.salary"
+            min="1"
+            required>
+
+        </div>
+
+      </div>
+
+      <p *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </p>
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="closeModal()"
+          [disabled]="loading">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="submit-button"
+          [disabled]="loading || employeeForm.invalid">
+
+          {{ loading ? 'Saving...' : 'Add employee' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

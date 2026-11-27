@@ -1,0 +1,83 @@
+
+<aside class="sidebar" [class.open]="isOpen">
+
+  <!-- Brand -->
+  <div class="brand">
+
+    <div class="brand-symbol">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="brand-text">
+      <h1>TERRAIN</h1>
+      <p>PEOPLE SYSTEMS</p>
+    </div>
+
+  </div>
+
+  <!-- Workspace -->
+  <div class="workspace">
+
+    <div class="workspace-dot"></div>
+
+    <div>
+      <p class="workspace-label">WORKSPACE</p>
+      <p class="workspace-name">Main organisation</p>
+    </div>
+
+    <lucide-icon
+      name="chevron-down"
+      [size]="15"
+      class="workspace-arrow">
+    </lucide-icon>
+
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navigation">
+
+    <div class="nav-section" *ngFor="let section of menuItems">
+
+      <p class="nav-label">{{ section.label }}</p>
+
+      <a
+        *ngFor="let item of section.items"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="close()"
+        class="nav-item">
+
+        <lucide-icon
+          [name]="item.icon"
+          [size]="19"
+          [strokeWidth]="1.7">
+        </lucide-icon>
+
+        <span>{{ item.name }}</span>
+
+      </a>
+
+    </div>
+
+  </nav>
+
+  <!-- Administrator -->
+  <div class="sidebar-bottom">
+
+    <div class="profile">
+
+      <div class="avatar">A</div>
+
+      <div class="profile-info">
+        <strong>Administrator</strong>
+        <span>Workspace admin</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</aside>

@@ -1,0 +1,58 @@
+
+<header class="topbar">
+
+  <div class="topbar-left">
+
+    <button
+      type="button"
+      class="menu-button"
+      (click)="toggleMenu()"
+      aria-label="Open navigation">
+
+      <lucide-icon name="menu" [size]="20"></lucide-icon>
+
+    </button>
+
+    <div class="breadcrumb">
+      <span>WORKSPACE</span>
+      <lucide-icon name="chevron-down" [size]="13"></lucide-icon>
+      <strong>{{ currentPage }}</strong>
+    </div>
+
+  </div>
+
+  <div class="topbar-right">
+
+    <div class="search-box">
+
+      <lucide-icon name="search" [size]="18"></lucide-icon>
+
+      <input
+        type="text"
+        placeholder="Search employees..."
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="onSearchChange()">
+
+    </div>
+
+    <button
+      type="button"
+      class="theme-button"
+      (click)="toggleTheme()"
+      [attr.aria-label]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'">
+
+      <lucide-icon
+        [name]="isDarkMode ? 'sun' : 'moon'"
+        [size]="18">
+      </lucide-icon>
+
+    </button>
+
+    <div class="workspace-meta">
+      <span>YOUR WORKSPACE </span>
+      <span><strong>EST. 2026</strong></span>
+    </div>
+
+  </div>
+
+</header>
